@@ -1,0 +1,66 @@
+{
+  "models": {
+    "Logistic Regression": {
+      "roc_auc": 0.749037037037037,
+      "roc_auc_std": 0.05401701708194122,
+      "accuracy": 0.7333333333333333,
+      "accuracy_std": 0.0483045891539648,
+      "f1": 0.5702982681930051,
+      "precision": 0.4790720873329569,
+      "recall": 0.7066666666666667
+    },
+    "Random Forest": {
+      "roc_auc": 0.7854814814814814,
+      "roc_auc_std": 0.029382674551272667,
+      "accuracy": 0.7533333333333333,
+      "accuracy_std": 0.01632993161855457,
+      "f1": 0.5191666666666667,
+      "precision": 0.5066666666666666,
+      "recall": 0.5333333333333333
+    },
+    "Gradient Boosting": {
+      "roc_auc": 0.746074074074074,
+      "roc_auc_std": 0.05438147025660705,
+      "accuracy": 0.7566666666666667,
+      "accuracy_std": 0.05120763831912409,
+      "f1": 0.3833427442123094,
+      "precision": 0.5292124542124542,
+      "recall": 0.30666666666666664
+    }
+  },
+  "best_model": "Random Forest",
+  "n_samples": 300,
+  "n_features": 6,
+  "prevalence": 0.25,
+  "cv": {
+    "type": "StratifiedKFold",
+    "n_splits": 5,
+    "seed": 42
+  },
+  "permutation_importance": {
+    "Logistic Regression": {
+      "avg_temp_f": 0.006666666666666645,
+      "avg_precip_inches": -0.004869135802469142,
+      "log_population": -0.004227160493827171,
+      "log_income": 0.2489777777777778,
+      "pct_urban": 0.0017283950617283793,
+      "pop_density": 0.002577777777777769
+    },
+    "Random Forest": {
+      "avg_temp_f": 0.008800000000000032,
+      "avg_precip_inches": -0.0012938271604937962,
+      "log_population": -0.007308641975308609,
+      "log_income": 0.13317530864197535,
+      "pct_urban": 0.02571851851851854,
+      "pop_density": 0.006775308641975335
+    },
+    "Gradient Boosting": {
+      "avg_temp_f": 0.027372839506172798,
+      "avg_precip_inches": 0.01349629629629626,
+      "log_population": 0.006923456790123422,
+      "log_income": 0.16757530864197528,
+      "pct_urban": 0.010246913580246871,
+      "pop_density": 0.018350617283950592
+    }
+  }
+}

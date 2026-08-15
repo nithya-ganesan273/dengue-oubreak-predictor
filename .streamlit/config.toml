@@ -1,0 +1,15 @@
+# Committed so the dashboard looks the same for everyone who clones this repo,
+# and so the screenshots in the README stay reproducible.
+
+[theme]
+base = "light"
+primaryColor = "#0072B2"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F6F8"
+textColor = "#1A1A1A"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+headless = true

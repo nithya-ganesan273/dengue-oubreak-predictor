@@ -1,0 +1,301 @@
+year,state,dengue_cases
+2018,Alabama,3
+2018,Alaska,2
+2018,Arizona,10
+2018,Arkansas,2
+2018,California,107
+2018,Colorado,9
+2018,Connecticut,6
+2018,Delaware,0
+2018,Florida,84
+2018,Georgia,6
+2018,Hawaii,12
+2018,Idaho,0
+2018,Illinois,12
+2018,Indiana,2
+2018,Iowa,5
+2018,Kansas,3
+2018,Kentucky,3
+2018,Louisiana,2
+2018,Maine,3
+2018,Maryland,4
+2018,Massachusetts,2
+2018,Michigan,10
+2018,Minnesota,12
+2018,Mississippi,0
+2018,Missouri,1
+2018,Montana,0
+2018,Nebraska,2
+2018,Nevada,2
+2018,New Hampshire,4
+2018,New Jersey,20
+2018,New Mexico,1
+2018,New York,30
+2018,North Carolina,12
+2018,North Dakota,0
+2018,Ohio,7
+2018,Oklahoma,0
+2018,Oregon,9
+2018,Pennsylvania,11
+2018,Rhode Island,1
+2018,South Carolina,3
+2018,South Dakota,1
+2018,Tennessee,7
+2018,Texas,20
+2018,Utah,4
+2018,Vermont,1
+2018,Virginia,8
+2018,Washington,9
+2018,West Virginia,1
+2018,Wisconsin,7
+2018,Wyoming,0
+2019,Alabama,3
+2019,Alaska,1
+2019,Arizona,13
+2019,Arkansas,3
+2019,California,222
+2019,Colorado,24
+2019,Connecticut,14
+2019,Delaware,4
+2019,Florida,314
+2019,Georgia,5
+2019,Hawaii,9
+2019,Idaho,1
+2019,Illinois,33
+2019,Indiana,12
+2019,Iowa,6
+2019,Kansas,3
+2019,Kentucky,3
+2019,Louisiana,3
+2019,Maine,1
+2019,Maryland,22
+2019,Massachusetts,29
+2019,Michigan,13
+2019,Minnesota,14
+2019,Mississippi,0
+2019,Missouri,7
+2019,Montana,5
+2019,Nebraska,6
+2019,Nevada,7
+2019,New Hampshire,0
+2019,New Jersey,56
+2019,New Mexico,2
+2019,New York,124
+2019,North Carolina,22
+2019,North Dakota,0
+2019,Ohio,10
+2019,Oklahoma,1
+2019,Oregon,10
+2019,Pennsylvania,26
+2019,Rhode Island,8
+2019,South Carolina,9
+2019,South Dakota,1
+2019,Tennessee,6
+2019,Texas,44
+2019,Utah,9
+2019,Vermont,2
+2019,Virginia,12
+2019,Washington,16
+2019,West Virginia,4
+2019,Wisconsin,12
+2019,Wyoming,0
+2020,Alabama,0
+2020,Alaska,0
+2020,Arizona,4
+2020,Arkansas,1
+2020,California,86
+2020,Colorado,4
+2020,Connecticut,7
+2020,Delaware,1
+2020,Florida,109
+2020,Georgia,0
+2020,Hawaii,5
+2020,Idaho,1
+2020,Illinois,17
+2020,Indiana,3
+2020,Iowa,1
+2020,Kansas,2
+2020,Kentucky,1
+2020,Louisiana,3
+2020,Maine,0
+2020,Maryland,2
+2020,Massachusetts,12
+2020,Michigan,2
+2020,Minnesota,0
+2020,Mississippi,0
+2020,Missouri,3
+2020,Montana,0
+2020,Nebraska,4
+2020,Nevada,4
+2020,New Hampshire,1
+2020,New Jersey,2
+2020,New Mexico,1
+2020,New York,43
+2020,North Carolina,6
+2020,North Dakota,0
+2020,Ohio,2
+2020,Oklahoma,2
+2020,Oregon,8
+2020,Pennsylvania,4
+2020,Rhode Island,1
+2020,South Carolina,2
+2020,South Dakota,2
+2020,Tennessee,2
+2020,Texas,54
+2020,Utah,3
+2020,Vermont,0
+2020,Virginia,6
+2020,Washington,7
+2020,West Virginia,0
+2020,Wisconsin,8
+2020,Wyoming,0
+2021,Alabama,1
+2021,Alaska,0
+2021,Arizona,8
+2021,Arkansas,0
+2021,California,33
+2021,Colorado,3
+2021,Connecticut,0
+2021,Delaware,1
+2021,Florida,24
+2021,Georgia,0
+2021,Hawaii,0
+2021,Idaho,0
+2021,Illinois,8
+2021,Indiana,1
+2021,Iowa,2
+2021,Kansas,0
+2021,Kentucky,0
+2021,Louisiana,2
+2021,Maine,0
+2021,Maryland,6
+2021,Massachusetts,6
+2021,Michigan,5
+2021,Minnesota,2
+2021,Mississippi,0
+2021,Missouri,0
+2021,Montana,0
+2021,Nebraska,3
+2021,Nevada,0
+2021,New Hampshire,0
+2021,New Jersey,9
+2021,New Mexico,0
+2021,New York,27
+2021,North Carolina,2
+2021,North Dakota,0
+2021,Ohio,3
+2021,Oklahoma,1
+2021,Oregon,0
+2021,Pennsylvania,4
+2021,Rhode Island,1
+2021,South Carolina,1
+2021,South Dakota,0
+2021,Tennessee,1
+2021,Texas,17
+2021,Utah,2
+2021,Vermont,0
+2021,Virginia,1
+2021,Washington,2
+2021,West Virginia,0
+2021,Wisconsin,3
+2021,Wyoming,1
+2022,Alabama,5
+2022,Alaska,1
+2022,Arizona,17
+2022,Arkansas,1
+2022,California,127
+2022,Colorado,13
+2022,Connecticut,4
+2022,Delaware,0
+2022,Florida,925
+2022,Georgia,2
+2022,Hawaii,4
+2022,Idaho,0
+2022,Illinois,15
+2022,Indiana,6
+2022,Iowa,1
+2022,Kansas,1
+2022,Kentucky,5
+2022,Louisiana,4
+2022,Maine,0
+2022,Maryland,11
+2022,Massachusetts,24
+2022,Michigan,7
+2022,Minnesota,5
+2022,Mississippi,0
+2022,Missouri,1
+2022,Montana,0
+2022,Nebraska,4
+2022,Nevada,3
+2022,New Hampshire,1
+2022,New Jersey,33
+2022,New Mexico,3
+2022,New York,82
+2022,North Carolina,10
+2022,North Dakota,0
+2022,Ohio,6
+2022,Oklahoma,0
+2022,Oregon,9
+2022,Pennsylvania,12
+2022,Rhode Island,3
+2022,South Carolina,1
+2022,South Dakota,0
+2022,Tennessee,3
+2022,Texas,55
+2022,Utah,3
+2022,Vermont,2
+2022,Virginia,19
+2022,Washington,16
+2022,West Virginia,0
+2022,Wisconsin,9
+2022,Wyoming,0
+2023,Alabama,4
+2023,Alaska,2
+2023,Arizona,31
+2023,Arkansas,9
+2023,California,250
+2023,Colorado,22
+2023,Connecticut,13
+2023,Delaware,5
+2023,Florida,753
+2023,Georgia,31
+2023,Hawaii,7
+2023,Idaho,7
+2023,Illinois,36
+2023,Indiana,9
+2023,Iowa,6
+2023,Kansas,2
+2023,Kentucky,10
+2023,Louisiana,9
+2023,Maine,0
+2023,Maryland,25
+2023,Massachusetts,54
+2023,Michigan,18
+2023,Minnesota,24
+2023,Mississippi,1
+2023,Missouri,12
+2023,Montana,1
+2023,Nebraska,5
+2023,Nevada,5
+2023,New Hampshire,1
+2023,New Jersey,90
+2023,New Mexico,2
+2023,New York,237
+2023,North Carolina,26
+2023,North Dakota,0
+2023,Ohio,12
+2023,Oklahoma,4
+2023,Oregon,12
+2023,Pennsylvania,34
+2023,Rhode Island,12
+2023,South Carolina,3
+2023,South Dakota,4
+2023,Tennessee,5
+2023,Texas,77
+2023,Utah,10
+2023,Vermont,2
+2023,Virginia,26
+2023,Washington,26
+2023,West Virginia,1
+2023,Wisconsin,12
+2023,Wyoming,5

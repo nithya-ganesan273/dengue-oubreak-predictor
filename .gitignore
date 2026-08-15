@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Cached upstream payloads (regenerate with `make data`)
+data/cache/
+
+# Trained model binary. Regenerate with `make train`; the dashboard explains
+# this if the file is absent. Committed CSV/JSON results stay tracked so the
+# README numbers are verifiable without running anything.
+outputs/models/*.pkl
+
+# Streamlit: the theme in .streamlit/config.toml is committed on purpose so the
+# dashboard renders identically for everyone. Only local secrets are ignored.
+.streamlit/secrets.toml

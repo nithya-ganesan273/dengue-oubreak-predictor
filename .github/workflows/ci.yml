@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  # Upstream federal schemas drift. A weekly run against the live APIs surfaces
+  # a renamed column or moved bulk file before it silently breaks the pipeline.
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Lint and test (offline)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+
+      - name: Lint
+        run: python -m ruff check src tests dashboard
+
+      - name: Test
+        run: python -m pytest -m "not network"
+
+  pipeline:
+    name: Reproduce pipeline from committed data
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -e ".[dev]"
+
+      # Proves a fresh clone can rebuild every figure and metric in the README
+      # from the committed raw extracts, without network access.
+      - name: Run full pipeline
+        run: make all
+
+      - name: Confirm artefacts were produced
+        run: |
+          test -f data/processed/dengue_master.csv
+          test -f outputs/models/model_results.csv
+          test -f outputs/models/best_model.pkl
+          for plot in eda pca_analysis clustering roc_curves feature_importance; do
+            test -f "outputs/plots/$plot.png" || { echo "missing $plot.png"; exit 1; }
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-outputs
+          path: |
+            outputs/plots/*.png
+            outputs/models/*.csv
+            outputs/models/*.json
+
+  live-sources:
+    name: Live federal API checks
+    # Only on the weekly schedule and manual runs: these hit CDC, NOAA and
+    # Census, and a federal outage should not fail an unrelated pull request.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -e ".[dev]"
+      - name: Check upstream schemas
+        run: python -m pytest -m network -v
