@@ -23,7 +23,7 @@ from dengue.config import CACHE
 # setting explicitly.
 USER_AGENT = (
     "dengue-outbreak-predictor/1.0 "
-    "(research project; https://github.com/nithya-ganesan273/dengue-oubreak-predictor)"
+    "(research project; https://github.com/nithya-ganesan273/dengue-outbreak-predictor)"
 )
 
 TIMEOUT = 120

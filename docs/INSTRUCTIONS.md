@@ -21,8 +21,8 @@ runs offline from the committed CSVs.
 ## Step 1 — Clone and install
 
 ```bash
-git clone https://github.com/nithya-ganesan273/dengue-oubreak-predictor.git
-cd dengue-oubreak-predictor
+git clone https://github.com/nithya-ganesan273/dengue-outbreak-predictor.git
+cd dengue-outbreak-predictor
 
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate

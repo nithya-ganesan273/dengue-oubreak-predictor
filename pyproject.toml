@@ -34,7 +34,7 @@ dev = ["pytest>=7.4", "ruff>=0.4"]
 dengue = "dengue.cli:main"
 
 [project.urls]
-Repository = "https://github.com/nithya-ganesan273/dengue-oubreak-predictor"
+Repository = "https://github.com/nithya-ganesan273/dengue-outbreak-predictor"
 
 [tool.setuptools.packages.find]
 where = ["src"]

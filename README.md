@@ -6,8 +6,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/nithya-ganesan273/dengue-oubreak-predictor/actions/workflows/ci.yml">
-    <img alt="CI" src="https://github.com/nithya-ganesan273/dengue-oubreak-predictor/actions/workflows/ci.yml/badge.svg">
+  <a href="https://github.com/nithya-ganesan273/dengue-outbreak-predictor/actions/workflows/ci.yml">
+    <img alt="CI" src="https://github.com/nithya-ganesan273/dengue-outbreak-predictor/actions/workflows/ci.yml/badge.svg">
   </a>
   <img alt="Python" src="https://img.shields.io/badge/python-3.10%2B-blue">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-green">
@@ -124,8 +124,8 @@ chain from the committed raw data with no network access.
 ## Quickstart
 
 ```bash
-git clone https://github.com/nithya-ganesan273/dengue-oubreak-predictor.git
-cd dengue-oubreak-predictor
+git clone https://github.com/nithya-ganesan273/dengue-outbreak-predictor.git
+cd dengue-outbreak-predictor
 pip install -e ".[dev]"
 
 make all          # merge → analyse → train  (~3 min, fully offline)
