@@ -39,6 +39,7 @@ from sklearn.preprocessing import StandardScaler
 from dengue.config import (
     BEST_MODEL_PKL,
     FEATURE_COLS,
+    N_SPLITS_DEFAULT,
     PLOTS,
     RANDOM_SEED,
     RESULTS_CSV,
@@ -49,7 +50,7 @@ from dengue.config import (
 from dengue.data_loader import load_master
 from dengue.plotting import PALETTE, save, style
 
-N_SPLITS = 5
+N_SPLITS = N_SPLITS_DEFAULT
 N_PERMUTATIONS = 30
 
 PRETTY = {

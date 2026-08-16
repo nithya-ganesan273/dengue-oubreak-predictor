@@ -10,7 +10,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-STAGES = ("extract", "merge", "analyse", "train", "all")
+STAGES = ("extract", "merge", "analyse", "train", "robustness", "all")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -26,7 +26,8 @@ def main(argv: list[str] | None = None) -> int:
             "merge: build the master panel; "
             "analyse: EDA, PCA, clustering; "
             "train: cross-validate models; "
-            "all: merge + analyse + train"
+            "robustness: re-score with folds grouped by state; "
+            "all: merge + analyse + train + robustness"
         ),
     )
     arguments = parser.parse_args(argv)
@@ -38,13 +39,19 @@ def main(argv: list[str] | None = None) -> int:
         run()
         return 0
 
-    from dengue import data_loader, features, models
+    from dengue import data_loader, features, models, robustness
 
     stages = {
         "merge": [data_loader.build_master],
         "analyse": [features.run],
         "train": [models.train_models],
-        "all": [data_loader.build_master, features.run, models.train_models],
+        "robustness": [robustness.compare_cv_schemes],
+        "all": [
+            data_loader.build_master,
+            features.run,
+            models.train_models,
+            robustness.compare_cv_schemes,
+        ],
     }
     for step in stages[arguments.stage]:
         step()

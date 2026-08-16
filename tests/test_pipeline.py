@@ -185,3 +185,46 @@ def test_class_weighting_is_enabled_where_supported():
     models = build_models()
     for name in ("Logistic Regression", "Random Forest"):
         assert models[name].named_steps["clf"].class_weight == "balanced", name
+
+
+# ── Evaluation robustness ────────────────────────────────────────────────────
+def test_grouped_cv_does_not_collapse_performance():
+    """
+    The headline AUC must not depend on states appearing in both train and test.
+
+    Random folds let Florida 2019 train while Florida 2020 is scored, and
+    pct_urban is constant within a state - so a model could recover state
+    identity rather than risk. If grouping by state moved AUC materially, the
+    reported numbers would be leakage, not skill.
+    """
+    from dengue.config import MASTER_CSV
+    from dengue.robustness import compare_cv_schemes
+
+    if not MASTER_CSV.exists():
+        pytest.skip("master panel not built; run `make merge`")
+
+    table = compare_cv_schemes(verbose=False)
+    assert len(table) == 3
+    # No model may lose more than 0.05 AUC when state overlap is removed.
+    assert table["difference"].min() > -0.05, table.to_string()
+
+
+def test_label_is_not_a_state_lookup():
+    """
+    Guards the premise of the check above.
+
+    If states were mostly always-outbreak or never-outbreak, the label would be
+    a property of the state and grouped folds would be mandatory rather than a
+    reassurance. Most states must be mixed across years.
+    """
+    from dengue.config import MASTER_CSV
+    from dengue.robustness import label_persistence
+
+    if not MASTER_CSV.exists():
+        pytest.skip("master panel not built; run `make merge`")
+
+    stats = label_persistence(pd.read_csv(MASTER_CSV))
+    assert stats["states_always_positive"] == 0
+    assert stats["states_mixed"] >= 30
+    # Most label variance should be within states (year to year), not between.
+    assert stats["between_state_variance_share"] < 0.5

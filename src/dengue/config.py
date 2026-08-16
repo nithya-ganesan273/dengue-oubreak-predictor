@@ -54,6 +54,10 @@ YEARS = (2018, 2019, 2020, 2021, 2022, 2023)
 
 RANDOM_SEED = 42
 
+# Fold count shared by the model evaluation and the robustness checks, so the
+# two are comparable.
+N_SPLITS_DEFAULT = 5
+
 # ── Jurisdictions ────────────────────────────────────────────────────────────
 # The 50 states, giving a 50 x 6 = 300-row panel.
 #

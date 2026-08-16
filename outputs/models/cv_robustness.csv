@@ -1,0 +1,4 @@
+model,auc_random_folds,auc_grouped_by_state,difference,states_always_negative,states_always_positive,states_mixed,between_state_variance_share
+Logistic Regression,0.749,0.7387,-0.0103,15,0,35,0.30370370370370375
+Random Forest,0.7855,0.7808,-0.0047,15,0,35,0.30370370370370375
+Gradient Boosting,0.7461,0.7501,0.004,15,0,35,0.30370370370370375

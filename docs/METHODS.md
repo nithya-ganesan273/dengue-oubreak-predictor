@@ -149,6 +149,44 @@ Random Forest has the best AUC and by far the most stable one (sd 0.029 against
 0.054). Logistic regression trades precision for much higher recall and remains
 the model to reason with, since its coefficients are directly interpretable.
 
+### The evaluation was itself tested for leakage
+
+`StratifiedKFold` with shuffling puts Florida 2019 in a training fold while
+Florida 2020 is scored. Since `pct_urban` and `land_sq_mi` are constant within a
+state, and income and population move slowly, a model could recover state
+identity rather than risk — which would make the AUC meaningless.
+
+`make robustness` refits everything under `StratifiedGroupKFold` grouped by
+state, guaranteeing no state appears in both folds
+([`robustness.py`](../src/dengue/robustness.py)):
+
+| Model | Random folds | Grouped by state | Change |
+|---|---|---|---|
+| Logistic Regression | 0.7490 | 0.7387 | −0.0103 |
+| Random Forest | 0.7855 | 0.7808 | −0.0047 |
+| Gradient Boosting | 0.7461 | 0.7501 | +0.0040 |
+
+The estimates are not leakage-driven. The underlying reason is that the label is
+not a state-level constant:
+
+| Quantity | Value |
+|---|---|
+| States always outbreak | **0 / 50** |
+| States never outbreak | 15 / 50 |
+| States mixed across years | **35 / 50** |
+| Share of label variance *between* states | **30.4%** |
+
+Two consequences, and the second is the important one:
+
+1. There is little state identity to memorise, so random folds do not inflate the
+   score much.
+2. **69.6% of the label variance is within-state, year-to-year** — and the feature
+   set is nearly time-invariant, with two features literally constant per state.
+   The model is therefore *structurally incapable* of explaining most of the
+   variation it is scored against. AUC ≈ 0.78 is close to this design's ceiling,
+   not a hyperparameter problem. Improving it requires time-varying predictors
+   (importation pressure, travel volume), not a better classifier.
+
 ### ROC curves are out-of-fold
 
 Previously the curves were drawn by fitting on the full dataset and scoring the

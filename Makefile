@@ -23,7 +23,10 @@ analyse:  ## EDA, PCA and clustering plots
 train:  ## Cross-validate models, write artefacts
 	$(PY) -m dengue.models
 
-all: merge analyse train  ## Full pipeline from committed raw data
+robustness:  ## Re-score models with folds grouped by state (leakage check)
+	$(PY) -m dengue.robustness
+
+all: merge analyse train robustness  ## Full pipeline from committed raw data
 
 dashboard:  ## Launch the Streamlit dashboard
 	streamlit run dashboard/app.py

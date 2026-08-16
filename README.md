@@ -11,7 +11,7 @@
   </a>
   <img alt="Python" src="https://img.shields.io/badge/python-3.10%2B-blue">
   <img alt="License" src="https://img.shields.io/badge/license-MIT-green">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-33%20passing-brightgreen">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-35%20passing-brightgreen">
   <img alt="Data" src="https://img.shields.io/badge/data-CDC%20%C2%B7%20NOAA%20%C2%B7%20Census-informational">
 </p>
 
@@ -128,7 +128,7 @@ git clone https://github.com/nithya-ganesan273/dengue-outbreak-predictor.git
 cd dengue-outbreak-predictor
 pip install -e ".[dev]"
 
-make all          # merge → analyse → train  (~3 min, fully offline)
+make all          # merge → analyse → train → robustness  (~4 min, offline)
 make dashboard    # http://localhost:8501
 ```
 
@@ -136,7 +136,7 @@ Optional:
 
 ```bash
 make data           # re-extract everything from CDC / NOAA / Census
-make test           # 33 offline tests
+make test           # 35 offline tests
 make test-network   # check whether upstream schemas have drifted
 make lint
 ```
@@ -225,6 +225,33 @@ These curves come from `cross_val_predict`, so every probability is from a fold
 that never saw the row. An earlier version of this repo drew them by fitting and
 scoring on the same data, which put a near-perfect random-forest curve directly
 above an honest CV table reporting 0.78.
+
+### Is that AUC just leakage?
+
+Random folds let Florida 2019 train while Florida 2020 is scored — and
+`pct_urban` is *constant* within a state, with income and population moving
+slowly. So a model could plausibly learn "this row is Florida" and recover a
+persistent label instead of learning anything about risk. That objection deserves
+a measurement, not an argument, so `make robustness` refits everything under
+`StratifiedGroupKFold` grouped by state, where no state appears in both folds:
+
+| Model | Random folds | Grouped by state | Change |
+|---|---|---|---|
+| Logistic Regression | 0.749 | 0.739 | −0.010 |
+| Random Forest | 0.785 | 0.781 | −0.005 |
+| Gradient Boosting | 0.746 | 0.750 | +0.004 |
+
+**Essentially no inflation.** The reason is checkable in the same artefact:
+**zero of 50 states are always-outbreak**, 35 are mixed across years, and only
+**30.4%** of label variance lies between states. The label is not a property of
+the state, so there is little state identity to memorise — 70% of the variation
+the model is scored on is year-to-year movement within a state.
+
+That cuts both ways, and the second half is the more important half: because the
+feature set is nearly time-invariant, the model is **structurally unable** to
+explain that 70%. An AUC near 0.78 is close to the ceiling this design can reach,
+not a tuning problem. Two tests enforce both halves of this
+([`test_pipeline.py`](tests/test_pipeline.py)).
 
 ### What the models rely on
 
@@ -321,7 +348,7 @@ The analysis is only useful if it reproduces, so the repo is built for that.
   federal sources and writes a
   [manifest](data/raw/extraction_manifest.json) recording which dataset IDs and
   file versions produced the current extract.
-- **33 offline tests** covering the fixed-width parser byte offsets, the
+- **35 offline tests** covering the fixed-width parser byte offsets, the
   partial-year guard, NYC/state summation, absence of imputed values, climate
   plausibility ranges, and reference values published by the sources themselves
   (Florida 2022 = 925; Alabama 2018 population = 4,891,628).
@@ -412,7 +439,7 @@ This is a demonstration pipeline, not a surveillance tool.
 │   └── cli.py               dengue {extract,merge,analyse,train,all}
 ├── dashboard/app.py         Streamlit, URL-addressable views
 ├── tools/capture_screenshots.py
-├── tests/                   33 offline + 7 live-source tests
+├── tests/                   35 offline + 7 live-source tests
 ├── docs/                    INSTRUCTIONS · DATA · METHODS · MODEL_CARD
 ├── data/raw/                extracted CSVs + extraction manifest
 ├── data/processed/          the 300-row panel
